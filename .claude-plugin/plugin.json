@@ -1,0 +1,49 @@
+{
+  "name": "mamba-bluesky-brand-presence-mapper",
+  "displayName": "Bluesky Brand Presence Mapper",
+  "version": "1.2.1",
+  "description": "MCP server for the Mamba Labs Bluesky Brand Presence Mapper actor on Apify. Resolve a company domain to its Bluesky account with exact follower, following and post counts.",
+  "author": {
+    "name": "Mamba Labs",
+    "email": "labs@mambamindsetgrowth.com",
+    "url": "https://mambabuilt.com"
+  },
+  "homepage": "https://mambabuilt.com/servers/bluesky-brand-presence-mapper",
+  "repository": "https://github.com/mambalabsdev/mcp-bluesky-brand-presence-mapper",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "bluesky",
+    "atproto",
+    "social-media",
+    "follower-counts",
+    "brand-presence",
+    "apify",
+    "clay"
+  ],
+  "icon": "./logo.png",
+  "documentationUrl": "https://mambabuilt.com/servers/bluesky-brand-presence-mapper",
+  "supportUrl": "https://github.com/mambalabsdev/mcp-bluesky-brand-presence-mapper/issues",
+  "userConfig": {
+    "apify_token": {
+      "type": "string",
+      "title": "Apify API token",
+      "description": "Apify API token from https://console.apify.com/account/integrations",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "mamba-bluesky-brand-presence-mapper": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mambalabsdev/mcp-bluesky-brand-presence-mapper@1.2.1"
+      ],
+      "env": {
+        "APIFY_TOKEN": "${user_config.apify_token}"
+      }
+    }
+  }
+}

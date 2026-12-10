@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@mambalabsdev/mcp-bluesky-brand-presence-mapper"
+        "@mambalabsdev/mcp-bluesky-brand-presence-mapper@1.2.1"
       ],
       "env": {
         "APIFY_TOKEN": "your-apify-token"

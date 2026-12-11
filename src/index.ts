@@ -242,9 +242,12 @@ server.registerTool(
       useActorSearch: z.boolean()
         .optional()
         .describe("When \"true\" (default) and the domain is not itself a verified handle, Bluesky's own account search is used to find the company. Set \"false\" to rely only on the company homepage and the domain as handle, which avoids any chance of matching a similarly named account. Sent as a string for Clay compatibility."),
+      includeActivity: z.boolean()
+        .optional()
+        .describe("When true, reads the account's latest 30 posts (one extra free request per account found) for bluesky_last_post_at, bluesky_posts_last_30d, and bluesky_active_30d. Default false."),
     },
   },
-  async ({ company_domain, company_name, handle, includeFollowerCounts, skipCache, useActorSearch, max_charge_usd }) => {
+  async ({ company_domain, company_name, handle, includeFollowerCounts, skipCache, useActorSearch, includeActivity, max_charge_usd }) => {
     return runActor(
       "eLpxzP4IuXznlFVND",
       "Bluesky Brand Presence Mapper",
@@ -256,6 +259,7 @@ server.registerTool(
         includeFollowerCounts: boolToString(includeFollowerCounts),
         skipCache: boolToString(skipCache),
         useActorSearch: boolToString(useActorSearch),
+        includeActivity: boolToString(includeActivity),
       }),
     );
   },

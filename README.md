@@ -72,6 +72,7 @@ Get your token at https://console.apify.com/account/integrations, paste it in, a
 - `includeFollowerCounts` (optional): when true (the default) the profile is fetched and the counts are extracted. Set false to resolve the profile URL only, which is cheaper.
 - `skipCache` (optional): when false (the default) a successful lookup is cached for seven days and reused. Set true to force a fresh fetch.
 - `useActorSearch` (optional): when true (the default) and the domain is not itself a verified handle, Bluesky's own account search is used. Set false to rely only on the company homepage and the domain as handle, which avoids any chance of matching a similarly named account.
+- `includeActivity` (optional): when true, reads the account's latest 30 posts for `bluesky_last_post_at`, `bluesky_posts_last_30d`, and `bluesky_active_30d`. Default false.
 - `max_charge_usd` (optional): a cost cap in USD for this run. The actor stops before an item that could take its charges past this amount. Omit it to rely on the maximum cost per run set in Apify.
 
 Supply either `company_domain` or `handle`.

@@ -6,6 +6,8 @@
 
 An MCP server that resolves a company domain to its Bluesky account with exact follower, following and post counts. It wraps the Mamba Labs Bluesky Brand Presence Mapper actor on Apify and returns a Clay-ready flat JSON row to any MCP client.
 
+![Bluesky Brand Presence Mapper output sample](docs/screenshots/bluesky-brand-presence-mapper.png)
+
 ## What's Inside
 
 - [What it does](#what-it-does)
